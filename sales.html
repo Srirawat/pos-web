@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สรุปยอดขาย - POS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">หน้าขายสินค้า</a>
+        <a href="inventory.html">จัดการคลังสินค้า</a>
+        <a href="sales.html">สรุปยอดขาย</a>
+        <a href="calc_thai.html">คำนวณไทยช่วยไทย</a>
+    </nav>
+
+    <div class="container">
+        <div class="section">
+            <h2>สรุปยอดขายร้านค้า</h2>
+            <div class="summary-cards">
+                <div class="card bg-blue">
+                    <h3>ยอดขายวันนี้</h3>
+                    <h2 id="salesDaily">0.00 บาท</h2>
+                </div>
+                <div class="card bg-green">
+                    <h3>ยอดขายสัปดาห์นี้</h3>
+                    <h2 id="salesWeekly">0.00 บาท</h2>
+                </div>
+                <div class="card bg-orange">
+                    <h3>ยอดขายเดือนนี้</h3>
+                    <h2 id="salesMonthly">0.00 บาท</h2>
+                </div>
+                <div class="card bg-dark">
+                    <h3>ยอดขายรวมทั้งหมด</h3>
+                    <h2 id="salesTotal">0.00 บาท</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>ประวัติการขาย</h2>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <label>ค้นหาวันที่:</label>
+                    <input type="date" id="filterDate" onchange="renderSalesSummary()" style="width: auto; margin: 0;">
+                    <button onclick="document.getElementById('filterDate').value=''; renderSalesSummary();" style="width: auto; padding: 10px; background-color: #95a5a6;">ดูทั้งหมด</button>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>วัน-เวลา</th>
+                        <th>วิธีชำระเงิน</th>
+                        <th>จำนวนรายการ</th>
+                        <th>ยอดรวม (บาท)</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คลังสินค้า - POS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <nav>
+        <a href="index.html">หน้าขายสินค้า</a>
+        <a href="inventory.html">จัดการคลังสินค้า</a>
+        <a href="sales.html">สรุปยอดขาย</a>
+        <a href="calc_thai.html">คำนวณไทยช่วยไทย</a>
+    </nav>
+
+    <div class="container">
+        <div class="section">
+            <h2>เพิ่ม/แก้ไข ข้อมูลสินค้า</h2>
+            <div class="form-grid">
+                <input type="text" id="invBarcode" placeholder="รหัสบาร์โค้ด (จำเป็น)">
+                <input type="text" id="invName" placeholder="ชื่อสินค้า (จำเป็น)">
+                <input type="text" id="invImg" placeholder="ลิงก์ URL รูปภาพ (ถ้ามี)">
+                <input type="number" id="invQty" placeholder="จำนวน (จำเป็น)">
+                <input type="number" id="invPrice" placeholder="ราคาต่อหน่วย (จำเป็น)">
+                <input type="text" id="invDesc" placeholder="รายละเอียดสินค้า">
+            </div>
+            <button onclick="addProduct()" style="margin-top: 15px;">บันทึกข้อมูลสินค้าลง Google Sheets</button>
+        </div>
+
+        <div class="section">
+            <h2>จัดการด้วยไฟล์ Excel (.xlsx)</h2>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <input type="file" id="importExcel" accept=".xlsx, .xls" style="display: none;" onchange="importFromExcel(event)">
+                <button onclick="document.getElementById('importExcel').click()" style="background-color: #f39c12; width: auto;">นำเข้าข้อมูล (Import)</button>
+                <button onclick="exportToExcel()" class="btn-confirm" style="margin-top: 0; width: auto;">ส่งออกข้อมูล (Export)</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>รายการสินค้าในระบบ</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>รูปภาพ</th>
+                        <th>บาร์โค้ด</th>
+                        <th>ชื่อสินค้า</th>
+                        <th>คงเหลือ</th>
+                        <th>ราคา</th>
+                        <th>รายละเอียด</th>
+                        <th>จัดการ</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryTableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
