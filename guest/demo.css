@@ -1,0 +1,8 @@
+/* แถบโหมดเดโม (/guest) */
+.demo-banner { background: #fff4d6; border-bottom: 2px solid #f39c12; padding: 10px 15px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 15px; }
+.demo-banner strong { color: #b9770e; }
+.demo-banner .demo-reset { background: #95a5a6; padding: 6px 12px; font-size: 14px; margin-left: auto; }
+.demo-samples { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+.demo-samples:empty { display: none; }
+.demo-chip { background: #fff; color: #2c3e50; border: 1px solid #f0c36d; padding: 5px 10px; font-size: 13px; font-weight: normal; border-radius: 14px; }
+.demo-chip:hover { background: #fdebd0; }

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[เดโม] คำนวณไทยช่วยไทย - POS</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="demo.css">
+    <meta name="robots" content="noindex">
+    <script src="demo-backend.js"></script>
+</head>
+<body>
+    <nav>
+        <a href="index.html">หน้าขายสินค้า</a>
+        <a href="inventory.html">จัดการคลังสินค้า</a>
+        <a href="sales.html">สรุปยอดขาย</a>
+        <a href="calc_thai.html">คำนวณไทยช่วยไทย</a>
+    </nav>
+    <div class="demo-banner">
+        <strong>โหมดเดโม</strong> ข้อมูลตัวอย่าง เก็บในเบราว์เซอร์นี้เท่านั้น ไม่เชื่อมต่อร้านจริง ไม่ต้องใส่ PIN
+        <button type="button" class="demo-reset" onclick="resetDemo()">รีเซ็ตข้อมูลเดโม</button>
+    </div>
+
+    <div class="container">
+        <div class="section" style="max-width: 600px; margin: 40px auto; text-align: center;">
+            <h2 style="color: #1abc9c; font-size: 32px; margin-bottom: 5px;">คำนวณไทยช่วยไทย</h2>
+            <p style="color: #666; margin-bottom: 25px;">กรอกเลขทั้ง 2 ช่องบนพร้อมกัน หรือกรอกแค่ช่องใดช่องหนึ่งก็ได้</p>
+            
+            <div style="background-color: #f8f9fa; padding: 30px; border-radius: 12px; border: 1px solid #e0e0e0;">
+                <div style="text-align: left; margin-bottom: 15px;">
+                    <label style="font-weight: bold; color: #2980b9;">1. เงินจากรัฐบาล (60%)</label>
+                    <input type="number" id="calcGov" placeholder="รัฐออกให้ 60%" style="font-size: 20px; padding: 15px;">
+                </div>
+                <div style="text-align: left; margin-bottom: 20px;">
+                    <label style="font-weight: bold; color: #d35400;">2. เงินส่วนตัว (40%)</label>
+                    <input type="number" id="calcPersonal" placeholder="เราจ่ายเอง 40%" style="font-size: 20px; padding: 15px;">
+                </div>
+                <div style="display: flex; gap: 10px; margin-bottom: 30px;">
+                    <button onclick="calculateThaiHelp()" style="background-color: #27ae60; font-size: 20px; padding: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); flex: 3;">
+                        🧮 คำนวณยอดเงิน
+                    </button>
+                    <button onclick="clearThaiHelp()" style="background-color: #e74c3c; font-size: 20px; padding: 15px; flex: 1;">
+                        ล้างข้อมูล
+                    </button>
+                </div>
+                <hr style="border: 0; border-top: 2px dashed #ccc; margin-bottom: 20px;">
+                <div style="text-align: left;">
+                    <label style="font-weight: bold; color: #2c3e50; font-size: 18px;">3. จำนวนเงินที่ใช้ได้ทั้งหมด (100%)</label>
+                    <input type="number" id="calcTotal" placeholder="ยอดรวมที่จะใช้สแกนจ่าย" style="font-size: 24px; padding: 15px; font-weight: bold; background-color: #ecf0f1;">
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../script.js"></script>
+</body>
+</html>

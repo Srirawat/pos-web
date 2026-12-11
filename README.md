@@ -28,6 +28,14 @@
   เปลี่ยนแล้วมีผลทันที ไม่ต้อง deploy ใหม่ แนะนำ 6 หลักขึ้นไป
 - **อย่าใส่ PIN ลงในโค้ดหรือไฟล์ใด ๆ**
 
+## เว็บออนไลน์และโหมดเดโม
+- เว็บจริง (ต้องใส่ PIN): https://srirawat.github.io/pos-web/
+- เดโมโชว์ผลงาน (ไม่ต้องใส่ PIN): https://srirawat.github.io/pos-web/guest/
+  - ใช้หน้าเว็บและ `script.js` ตัวจริง แต่ `guest/demo-backend.js` จำลอง Apps Script ไว้ในเบราว์เซอร์
+  - ข้อมูลเป็นสินค้าตัวอย่าง เก็บใน localStorage ของเบราว์เซอร์คนที่เปิด **ไม่เชื่อมต่อ Google Sheets จริง** และมีปุ่มรีเซ็ต
+  - หน้า `guest/*.html` สร้างจากหน้าจริง (เปลี่ยนแค่ path + แถบเดโม) ถ้าแก้หน้าจริงให้สร้างใหม่ตาม
+  - ทดสอบ: `python tests/test_guest.py .` (เช็กว่าไม่มีคำขอไป Apps Script จริงเลย)
+
 ## ข้อมูลที่รับส่งกับ Apps Script
 ตั้ง URL ไว้ที่ `SHEET_API_URL` บรรทัดบนสุดของ `script.js`
 โค้ดฝั่ง Google อยู่ที่ `apps-script/Code.gs` (สำเนาเพื่อเก็บประวัติ ของจริงอยู่ในโปรเจกต์ Apps Script)

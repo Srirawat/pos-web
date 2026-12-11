@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[เดโม] หน้าขายสินค้า - POS</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="demo.css">
+    <meta name="robots" content="noindex">
+    <script src="demo-backend.js"></script>
+</head>
+<body>
+    <nav>
+        <a href="index.html">หน้าขายสินค้า</a>
+        <a href="inventory.html">จัดการคลังสินค้า</a>
+        <a href="sales.html">สรุปยอดขาย</a>
+        <a href="calc_thai.html">คำนวณไทยช่วยไทย</a>
+    </nav>
+    <div class="demo-banner">
+        <strong>โหมดเดโม</strong> ข้อมูลตัวอย่าง เก็บในเบราว์เซอร์นี้เท่านั้น ไม่เชื่อมต่อร้านจริง ไม่ต้องใส่ PIN
+        <button type="button" class="demo-reset" onclick="resetDemo()">รีเซ็ตข้อมูลเดโม</button>
+        <div id="demoSamples" class="demo-samples" aria-label="บาร์โค้ดตัวอย่าง"></div>
+    </div>
+
+    <div class="container">
+        <div class="section total-section">
+            <h2>ยอดชำระสุทธิ</h2>
+            <h1 id="totalPriceDisplay">0.00 บาท</h1>
+        </div>
+
+        <div class="section barcode-section">
+            <input type="text" id="barcodeInput" placeholder="สแกนหรือพิมพ์บาร์โค้ดที่นี่ แล้วกด Enter..." autofocus>
+            <button onclick="scanItem()">เพิ่มรายการ</button>
+        </div>
+
+        <div class="section list-section">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ชื่อสินค้า</th>
+                        <th>จำนวน</th>
+                        <th>ราคา/หน่วย</th>
+                        <th>ราคารวม</th>
+                        <th>จัดการ</th>
+                    </tr>
+                </thead>
+                <tbody id="cartTableBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section payment-section">
+            <h2>การชำระเงิน</h2>
+            <div class="payment-options">
+                <label>
+                    <input type="radio" name="paymentType" value="cash" checked onchange="togglePaymentMethod()"> เงินสด
+                </label>
+                <label>
+                    <input type="radio" name="paymentType" value="qr" onchange="togglePaymentMethod()"> สแกน QR Code
+                </label>
+            </div>
+
+            <div id="cashSection" class="payment-detail">
+                <label>รับเงินมา (บาท):</label>
+                <input type="number" id="cashReceived" placeholder="กรอกจำนวนเงินที่รับมา" oninput="calculateChange()">
+                <h3>เงินทอน: <span id="changeDisplay" style="color: #e74c3c;">0.00</span> บาท</h3>
+            </div>
+
+            <div id="qrSection" class="payment-detail" style="display: none; text-align: center;">
+                <p>กรุณาสแกน QR Code เพื่อชำระเงิน</p>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" alt="QR Code" style="width: 150px; height: 150px;">
+            </div>
+
+            <button class="btn-confirm" onclick="confirmPayment()">ยืนยันการชำระเงิน</button>
+        </div>
+    </div>
+    
+    <script src="../script.js"></script>
+    <script>
+        document.getElementById("barcodeInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                scanItem();
+            }
+        });
+    </script>
+</body>
+</html>
